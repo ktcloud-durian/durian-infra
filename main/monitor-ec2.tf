@@ -203,6 +203,8 @@ resource "aws_instance" "monitor" {
   # M7i-flex does not require T3 CPU credit settings.
 
   lifecycle {
+    ignore_changes = [ami]
+
     precondition {
       condition     = var.nat_enabled
       error_message = "Monitor requires approved NAT routing for the existing AZ 2a monitoring subnet."

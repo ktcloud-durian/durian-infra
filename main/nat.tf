@@ -52,7 +52,7 @@ resource "aws_instance" "nat" {
 
   # Prevent unplanned replacement from AMI updates.
   lifecycle {
-    ignore_changes = [ami]
+    ignore_changes = [ami, associate_public_ip_address]
   }
 
   tags = {
